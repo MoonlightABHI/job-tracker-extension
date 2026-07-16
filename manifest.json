@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Job Tracker — Auto Apply Logger",
+  "version": "1.0",
+  "description": "Automatically logs every job you apply to on Naukri, Monster, LinkedIn, Indeed and more.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.naukri.com/*",
+    "*://*.monsterindia.com/*",
+    "*://*.monster.com/*",
+    "*://*.indeed.com/*",
+    "*://*.linkedin.com/*",
+    "*://*.shine.com/*",
+    "*://*.foundit.in/*",
+    "*://*.instahyre.com/*",
+    "*://*.timesjobs.com/*",
+    "*://*.glassdoor.com/*",
+    "*://*.wellfound.com/*",
+    "*://*.internshala.com/*",
+    "*://*.hirist.tech/*",
+    "*://*.iimjobs.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Job Tracker"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.naukri.com/*",
+        "*://*.monsterindia.com/*",
+        "*://*.monster.com/*",
+        "*://*.indeed.com/*",
+        "*://*.linkedin.com/*",
+        "*://*.shine.com/*",
+        "*://*.foundit.in/*",
+        "*://*.instahyre.com/*",
+        "*://*.timesjobs.com/*",
+        "*://*.glassdoor.com/*",
+        "*://*.wellfound.com/*",
+        "*://*.internshala.com/*",
+        "*://*.hirist.tech/*",
+        "*://*.iimjobs.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
